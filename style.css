@@ -1,0 +1,544 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL PADRONIZADA - PROJETO TCC STELLANTIS (GIROTRACK RTLS)
+   Arquivo único compartilhado entre todas as páginas do grupo
+   ========================================================================== */
+
+/* 1. VARIÁVEIS DE CORES E TIPOGRAFIA */
+:root {
+  --cor-primaria: #0f172a;       /* Azul Industrial Escuro (Cabeçalhos/Rodapé) */
+  --cor-secundaria: #1e293b;     /* Ardósia Escura (Destaques) */
+  --cor-destaque: #2563eb;       /* Azul Tecnologia / BLE */
+  --cor-destaque-hover: #1d4ed8;
+  --cor-sucesso: #10b981;        /* Verde Eficiência / RTLS Ativo */
+  --cor-alerta: #ef4444;         /* Vermelho Gargalo / Problema */
+  --cor-aviso: #f59e0b;          /* Âmbar Atenção */
+
+  --fundo-pagina: #f4f6f9;       /* Cinza claro suave para leitura */
+  --fundo-card: #ffffff;         /* Branco puro para blocos de conteúdo */
+  --texto-principal: #1e293b;
+  --texto-secundario: #475569;
+  --texto-claro: #f8fafc;
+  --borda: #e2e8f0;
+
+  --fonte-principal: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --sombra-card: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --raio-borda: 10px;
+  --largura-maxima: 1140px;
+}
+
+/* 2. RESET E CONFIGURAÇÕES GERAIS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--fundo-pagina);
+  color: var(--texto-principal);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* 3. CABEÇALHO E MENU DE NAVEGAÇÃO PADRONIZADO */
+.navbar {
+  background-color: var(--cor-primaria);
+  color: var(--texto-claro);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--texto-claro);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo span {
+  color: #38bdf8;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Classe para marcar em qual página o visitante está */
+.nav-links a.ativo {
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 4. BANNERS DE TOPO (HERO NA HOME E CABEÇALHO NAS PÁGINAS INTERNAS) */
+.hero {
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, #1e3a8a 100%);
+  color: var(--texto-claro);
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+}
+
+.hero-conteudo {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: #cbd5e1;
+  margin-bottom: 2rem;
+}
+
+.page-header {
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+  color: var(--texto-claro);
+  padding: 3rem 1.5rem;
+  border-bottom: 4px solid var(--cor-destaque);
+}
+
+.page-header .container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.page-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  max-width: 750px;
+}
+
+/* 5. CONTAINERS, SEÇÕES E HIERARQUIA DE TÍTULOS */
+.container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.secao-titulo {
+  margin-bottom: 2rem;
+}
+
+.secao-titulo h2 {
+  font-size: 1.75rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.4rem;
+  position: relative;
+  display: inline-block;
+}
+
+.secao-titulo h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 4px;
+  background-color: var(--cor-destaque);
+  border-radius: 2px;
+  margin-top: 0.4rem;
+}
+
+.secao-titulo p {
+  color: var(--texto-secundario);
+  font-size: 1rem;
+}
+
+/* 6. GRIDS RESPONSIVOS */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+/* 7. CARDS PADRONIZADOS */
+.card {
+  background-color: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-borda);
+  padding: 1.75rem;
+  box-shadow: var(--sombra-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+}
+
+.card h3 {
+  color: var(--cor-primaria);
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.card p, .card li {
+  color: var(--texto-secundario);
+  font-size: 0.96rem;
+}
+
+.card ul {
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.card ul li {
+  margin-bottom: 0.4rem;
+}
+
+/* Variações de borda para destaque semântico */
+.card-destaque {
+  border-top: 4px solid var(--cor-destaque);
+}
+
+.card-problema {
+  border-top: 4px solid var(--cor-alerta);
+}
+
+.card-beneficio {
+  border-top: 4px solid var(--cor-sucesso);
+}
+
+/* Cards de Integrantes (Página Inicial) */
+.card-integrante {
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.avatar-inicial {
+  width: 56px;
+  height: 56px;
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.85rem auto;
+}
+
+.card-integrante h4 {
+  color: var(--cor-primaria);
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-integrante span {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+/* 8. ETIQUETAS (BADGES) E BOTÕES */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-azul {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-verde {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge-vermelho {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primario {
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-destaque-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-secundario:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.botoes-grupo {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 9. COMPONENTES ESPECÍFICOS (FLUXO, TABELA, KPI E VÍDEO PITCH) */
+
+/* Etapas do Fluxo Industrial (Página Solução) */
+.fluxo-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fluxo-item {
+  background-color: var(--fundo-card);
+  border-left: 5px solid var(--cor-destaque);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 var(--raio-borda) var(--raio-borda) 0;
+  box-shadow: var(--sombra-card);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.fluxo-numero {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  font-weight: 700;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+/* Tabela Comparativa Responsiva (Página Solução) */
+.tabela-wrapper {
+  overflow-x: auto;
+  background-color: var(--fundo-card);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-card);
+  border: 1px solid var(--borda);
+}
+
+.tabela-comparativa {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela-comparativa th,
+.tabela-comparativa td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.95rem;
+}
+
+.tabela-comparativa th {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tabela-comparativa tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela-comparativa tr.linha-destaque {
+  background-color: #eff6ff;
+  font-weight: 500;
+}
+
+/* Números / Indicadores (Página Benefícios) */
+.kpi-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.kpi-valor {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  margin-bottom: 0.3rem;
+}
+
+.kpi-card.sucesso .kpi-valor {
+  color: var(--cor-sucesso);
+}
+
+/* Container Responsivo 16:9 para o Vídeo Pitch (Página Pitch) */
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 2rem auto;
+  padding-bottom: 56.25%; /* Proporção 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--raio-borda);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  background-color: #000000;
+}
+
+.video-container iframe,
+.video-container video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Navegação entre páginas no final do conteúdo */
+.navegacao-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--borda);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* 10. RODAPÉ PADRONIZADO */
+.footer {
+  background-color: var(--cor-primaria);
+  color: #94a3b8;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+.footer strong {
+  color: #ffffff;
+}
+
+/* 11. RESPONSIVIDADE (TABLETS E CELULARES) */
+@media (max-width: 900px) {
+  .grid-3, .grid-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 0.35rem;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .grid-2, .grid-3, .grid-5 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 3rem 1.25rem;
+  }
+
+  .container {
+    padding: 2rem 1.25rem;
+  }
+}
